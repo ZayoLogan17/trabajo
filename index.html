@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WaxRoom Vinyl Store</title>
+
+<style>
+body{
+margin:0;
+background:#0b0b0b;
+color:white;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+header{
+padding:20px 40px;
+border-bottom:1px solid #222;
+}
+
+h1{
+margin:0;
+}
+
+.container{
+padding:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:#111;
+border-radius:10px;
+overflow:hidden;
+transition:0.2s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+}
+
+.price{
+font-size:18px;
+font-weight:bold;
+}
+
+.stock{
+color:#aaa;
+font-size:14px;
+}
+
+.desc{
+color:#aaa;
+font-size:14px;
+}
+
+.loader{
+text-align:center;
+margin-top:50px;
+color:#aaa;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>WaxRoom 🎵</h1>
+<p>Tienda de Vinilos</p>
+</header>
+
+<div class="container">
+
+<div id="products" class="grid"></div>
+
+<div id="loading" class="loader">
+Cargando vinilos...
+</div>
+
+</div>
+
+<script>
+
+const API = "http://100.25.218.243:8000";
+
+async function loadProducts(){
+try{
+
+const res = await fetch(API + "/products");
+const data = await res.json();
+
+document.getElementById("loading").style.display="none";
+
+const container = document.getElementById("products");
+
+data.forEach(p => {
+
+container.innerHTML += `
+<div class="card">
+
+<img src="${p.image_url || 'https://via.placeholder.com/300'}">
+
+<div class="card-body">
+<h3>${p.name}</h3>
+
+<p class="desc">${p.description || ''}</p>
+
+<div class="price">$${p.price}</div>
+
+<div class="stock">Stock: ${p.stock}</div>
+
+</div>
+
+</div>
+`;
+
+});
+
+}catch(err){
+document.getElementById("loading").innerHTML="Error cargando API";
+}
+
+}
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
